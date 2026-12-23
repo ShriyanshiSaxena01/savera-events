@@ -1,11 +1,15 @@
+import weddingPortfolioImage from '../../gallary/1.jpeg';
+import corporateCardImage from '../../gallary/13.jpeg';
+import socialCelebrationImage from '../../gallary/12.jpeg';
+import privateEventImage from '../../gallary/15.jpeg';
+
 export const serviceHighlights = [
   {
     id: 'weddings',
     category: 'Weddings',
     title: 'Weddings Crafted with Love',
     description: 'Thoughtful planning and elevated styling for celebrations that feel deeply personal.',
-    image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80',
+    image: weddingPortfolioImage,
     offerings: [
       'Wedding Planning',
       'Venue Selection',
@@ -24,8 +28,7 @@ export const serviceHighlights = [
     category: 'Corporate Events',
     title: 'Professional Events, Perfectly Executed',
     description: 'From brand launches to executive dinners, every detail is planned with precision.',
-    image:
-      'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80',
+    image: null,
     offerings: [
       'Conferences',
       'Product Launches',
@@ -44,8 +47,7 @@ export const serviceHighlights = [
     category: 'Social Gatherings',
     title: 'Celebrate Life\'s Beautiful Moments',
     description: 'Warm, joyful gatherings that turn special occasions into treasured memories.',
-    image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=900&q=80',
+    image: null,
     offerings: [
       'Birthday Celebrations',
       'Anniversary Parties',
@@ -64,8 +66,7 @@ export const serviceHighlights = [
     category: 'Private Events',
     title: 'Intimate Moments, Exceptional Experiences',
     description: 'Curated, intimate experiences with a focus on atmosphere, personal touches, and ease.',
-    image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+    image: null,
     offerings: [
       'Private Dinners',
       'Surprise Celebrations',
@@ -80,8 +81,8 @@ export const serviceHighlights = [
 ]
 
 export const homeServices = [
-  { id: 'weddings', title: 'Weddings', image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80' },
-  { id: 'corporate', title: 'Corporate', image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80' },
-  { id: 'social', title: 'Social', image: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=900&q=80' },
-  { id: 'private', title: 'Private', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80' },
+  { id: 'weddings', title: 'Weddings', image: weddingPortfolioImage },
+  { id: 'corporate', title: 'Corporate', image: corporateCardImage },
+  { id: 'social', title: 'Social', image: socialCelebrationImage },
+  { id: 'private', title: 'Private', image: privateEventImage },
 ]

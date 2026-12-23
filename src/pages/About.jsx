@@ -1,5 +1,10 @@
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import EnquiryForm from '../components/EnquiryForm';
+import { certificates } from '../data/certificates';
 import { founders } from '../data/founders';
+import aboutHeroImage from '../../gallary/2.jpeg';
+import aboutStoryImage from '../../gallary/4.jpeg';
 
 const values = [
   { title: 'Thoughtful Planning', text: 'We design every celebration with intention, clarity, and quiet confidence.' },
@@ -8,9 +13,37 @@ const values = [
 ];
 
 export default function About() {
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
+
+  useEffect(() => {
+    if (selectedCertificate === null) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setSelectedCertificate(null);
+      if (event.key === 'ArrowRight' && certificates.length > 1) {
+        setSelectedCertificate((index) => (index + 1) % certificates.length);
+      }
+      if (event.key === 'ArrowLeft' && certificates.length > 1) {
+        setSelectedCertificate((index) => (index - 1 + certificates.length) % certificates.length);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedCertificate]);
+
   return (
     <main className="page-shell page-section">
-      <section className="page-hero" style={{ backgroundImage: 'linear-gradient(rgba(19, 12, 14, 0.45), rgba(19, 12, 14, 0.45)), url(https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80)' }}>
+      <section
+        className="page-hero"
+        style={{ backgroundImage: `linear-gradient(rgba(19, 12, 14, 0.45), rgba(19, 12, 14, 0.45)), url("${aboutHeroImage}")` }}
+      >
         <div className="container">
           <p className="eyebrow">ABOUT US</p>
           <h1>The Story Behind Savera</h1>
@@ -32,9 +65,35 @@ export default function About() {
           </p>
         </div>
         <div className="story-image">
-          <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1000&q=80" alt="Wedding table styling" />
+          <img src={aboutStoryImage} alt="Savera Events wedding ceremony setup" />
         </div>
       </section>
+
+      {certificates.length > 0 && (
+        <section className="container certificates-section">
+          <div className="section-heading align-center">
+            <p className="eyebrow">CERTIFICATIONS</p>
+            <h2>Our Certificates</h2>
+            <p>
+              Our commitment to professionalism, quality, and excellence is reflected in our certifications and achievements.
+            </p>
+          </div>
+
+          <div className="certificates-grid">
+            {certificates.map((certificate, index) => (
+              <button
+                key={certificate.id}
+                type="button"
+                className="certificate-card"
+                aria-label="Preview certificate"
+                onClick={() => setSelectedCertificate(index)}
+              >
+                <img src={certificate.src} alt="Certificate" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="container founders-section">
         <div className="section-heading align-center">
@@ -76,6 +135,48 @@ export default function About() {
       <section className="container contact-form-wrap">
         <EnquiryForm />
       </section>
+
+      {selectedCertificate !== null && certificates[selectedCertificate] && (
+        <div className="certificate-lightbox" onClick={() => setSelectedCertificate(null)}>
+          <div
+            className="certificate-lightbox-content"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Certificate preview"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="certificate-lightbox-close"
+              onClick={() => setSelectedCertificate(null)}
+              aria-label="Close certificate preview"
+            >
+              <X size={20} />
+            </button>
+            {certificates.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="certificate-lightbox-nav prev"
+                  onClick={() => setSelectedCertificate((index) => (index - 1 + certificates.length) % certificates.length)}
+                  aria-label="Previous certificate"
+                >
+                  <ArrowLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  className="certificate-lightbox-nav next"
+                  onClick={() => setSelectedCertificate((index) => (index + 1) % certificates.length)}
+                  aria-label="Next certificate"
+                >
+                  <ArrowRight size={18} />
+                </button>
+              </>
+            )}
+            <img src={certificates[selectedCertificate].src} alt="Certificate" />
+          </div>
+        </div>
+      )}
     </main>
   );
 }

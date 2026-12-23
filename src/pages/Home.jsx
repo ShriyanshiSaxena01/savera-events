@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { homeServices } from '../data/services';
 import { galleryItems } from '../data/gallery';
 import heroVideo from '../../hero_section_video.mp4';
+import homeAboutImage from '../../gallary/4.jpeg';
 
 const featureList = [
   { icon: CalendarCheck2, title: 'Personalised Planning', text: 'Every detail is designed around your story.' },
@@ -10,6 +11,20 @@ const featureList = [
   { icon: Sparkles, title: 'Seamless Execution', text: 'Smooth, stress-free experiences from concept to final moment.' },
   { icon: Heart, title: 'Memorable Moments', text: 'Beautiful guest experiences that linger long after the event.' },
 ];
+
+const featuredImageOptions = [
+  { id: '/gallary/1.jpeg', alt: 'Floral wedding ceremony setup' },
+  { id: '/gallary/4.jpeg', alt: 'Wedding mandap with floral canopy' },
+  { id: '/gallary/12.jpeg', alt: 'Balloon-decorated celebration stage' },
+  { id: '/gallary/15.jpeg', alt: 'Colorful event entrance decoration' },
+];
+
+const featuredItems = featuredImageOptions
+  .map(({ id, alt }) => {
+    const item = galleryItems.find((galleryItem) => galleryItem.id === id);
+    return item?.type === 'image' ? { ...item, alt } : null;
+  })
+  .filter(Boolean);
 
 export default function Home() {
   return (
@@ -60,8 +75,12 @@ export default function Home() {
 
             <div className="service-card-grid">
               {homeServices.map((item) => (
-                <Link key={item.id} to={`/services#${item.id}`} className="service-card-image">
-                  <img src={item.image} alt={item.title} />
+                <Link
+                  key={item.id}
+                  to={`/services#${item.id}`}
+                  className={item.image ? 'service-card-image' : 'service-card-image image-unavailable'}
+                >
+                  {item.image && <img src={item.image} alt="" />}
                   <div className="service-overlay">
                     <span>{item.title}</span>
                   </div>
@@ -96,7 +115,7 @@ export default function Home() {
         <section className="about-feature">
           <div className="container split-layout">
             <div className="split-image">
-              <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80" alt="Luxury event planning" />
+              <img src={homeAboutImage} alt="Savera Events wedding setup" />
             </div>
             <div className="split-copy">
               <p className="eyebrow">ABOUT SAVERA</p>
@@ -115,16 +134,12 @@ export default function Home() {
         <section className="featured-section">
           <div className="container">
             <div className="section-heading align-center">
-              <p className="eyebrow">FEATURED CELEBRATIONS</p>
+              <p className="eyebrow">Our Work</p>
             </div>
             <div className="gallery-preview-grid">
-              {galleryItems.slice(0, 4).map((item) => (
+              {featuredItems.map((item) => (
                 <article key={item.id} className="preview-card">
-                  <img src={item.image} alt={item.title} />
-                  <div className="preview-copy">
-                    <span>{item.category}</span>
-                    <h3>{item.title}</h3>
-                  </div>
+                  <img src={item.image} alt={item.alt} loading="lazy" />
                 </article>
               ))}
             </div>

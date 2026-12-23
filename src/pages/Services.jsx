@@ -11,10 +11,12 @@ export default function Services() {
 
       {serviceHighlights.map((service, index) => (
         <section key={service.id} id={service.id} className="service-detail-section">
-          <div className="container service-detail-grid">
-            <div className={index % 2 === 0 ? 'service-media' : 'service-media order-2'}>
-              <img src={service.image} alt={service.title} />
-            </div>
+          <div className={`container service-detail-grid${service.image ? '' : ' text-only'}`}>
+            {service.image && (
+              <div className={index % 2 === 0 ? 'service-media' : 'service-media order-2'}>
+                <img src={service.image} alt="Savera Events wedding setup" />
+              </div>
+            )}
             <div className={index % 2 === 0 ? 'service-content' : 'service-content order-1'}>
               <p className="eyebrow">{service.category}</p>
               <h2>{service.title}</h2>
