@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { galleryItems } from '../data/gallery';
 
-const filterOptions = ['All', 'Weddings', 'Corporate', 'Social Gatherings', 'Private Events', 'Videos'];
+const filterOptions = ['All', 'Images', 'Videos'];
 
 export default function Gallery() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -12,9 +12,24 @@ export default function Gallery() {
 
   const filteredItems = useMemo(() => {
     if (activeFilter === 'All') return galleryItems;
+    if (activeFilter === 'Images') return galleryItems.filter((item) => item.type === 'image');
     if (activeFilter === 'Videos') return galleryItems.filter((item) => item.type === 'video');
-    return galleryItems.filter((item) => item.category === activeFilter);
+    return galleryItems;
   }, [activeFilter]);
+
+  const showNext = useCallback(() => {
+    if (!filteredItems.length) return;
+    const nextIndex = (currentIndex + 1) % filteredItems.length;
+    setCurrentIndex(nextIndex);
+    setSelectedItem(filteredItems[nextIndex]);
+  }, [currentIndex, filteredItems]);
+
+  const showPrevious = useCallback(() => {
+    if (!filteredItems.length) return;
+    const nextIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+    setCurrentIndex(nextIndex);
+    setSelectedItem(filteredItems[nextIndex]);
+  }, [currentIndex, filteredItems]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -26,20 +41,7 @@ export default function Gallery() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedItem, currentIndex]);
-
-  const showNext = () => {
-    if (!filteredItems.length) return;
-    setCurrentIndex((prev) => (prev + 1) % filteredItems.length);
-    setSelectedItem(filteredItems[(currentIndex + 1) % filteredItems.length]);
-  };
-
-  const showPrevious = () => {
-    if (!filteredItems.length) return;
-    const nextIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
-    setCurrentIndex(nextIndex);
-    setSelectedItem(filteredItems[nextIndex]);
-  };
+  }, [selectedItem, showNext, showPrevious]);
 
   const openItem = (item, index) => {
     setCurrentIndex(index);
@@ -72,14 +74,14 @@ export default function Gallery() {
           {filteredItems.map((item, index) => (
             <button key={item.id} type="button" className="gallery-item" onClick={() => openItem(item, index)}>
               {item.type === 'video' ? (
-                <video src={item.video} poster={item.image} muted playsInline />
+                <video src={item.video} muted playsInline preload="metadata" />
               ) : (
-                <img src={item.image} alt={item.title} />
+                <img src={item.image} alt={item.title} loading="lazy" />
               )}
               <div className="gallery-meta">
                 <span>{item.category}</span>
                 <h3>{item.title}</h3>
-                <small>{item.date}</small>
+                <small>{item.format}</small>
               </div>
             </button>
           ))}
@@ -105,7 +107,7 @@ export default function Gallery() {
             </button>
 
             {selectedItem.type === 'video' ? (
-              <video controls autoPlay src={selectedItem.video} poster={selectedItem.image} />
+              <video controls autoPlay playsInline src={selectedItem.video} />
             ) : (
               <img src={selectedItem.image} alt={selectedItem.title} />
             )}
@@ -113,7 +115,7 @@ export default function Gallery() {
             <div className="lightbox-caption">
               <span>{selectedItem.category}</span>
               <h3>{selectedItem.title}</h3>
-              <small>{selectedItem.date}</small>
+              <small>{selectedItem.format}</small>
             </div>
           </div>
         </div>
