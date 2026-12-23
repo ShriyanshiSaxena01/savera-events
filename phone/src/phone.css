@@ -1,0 +1,121 @@
+body.phone-mode .site-shell {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow-x: clip;
+  box-shadow: 0 0 40px rgba(36, 25, 21, 0.1);
+}
+
+body.phone-mode .container {
+  width: calc(100% - 2rem);
+}
+
+body.phone-mode h1 {
+  font-size: clamp(2.8rem, 11vw, 3.6rem);
+}
+
+body.phone-mode h2 {
+  font-size: clamp(2.2rem, 9vw, 3rem);
+}
+
+body.phone-mode .header-inner {
+  min-height: 72px;
+}
+
+body.phone-mode .main-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: rgba(250, 248, 245, 0.98);
+  border-bottom: 1px solid rgba(138, 100, 51, 0.18);
+}
+
+body.phone-mode .main-nav.open {
+  display: flex;
+}
+
+body.phone-mode .mobile-menu-toggle {
+  display: grid;
+  place-items: center;
+}
+
+body.phone-mode .header-cta {
+  display: none;
+}
+
+body.phone-mode .hero-section {
+  padding-bottom: 1.5rem;
+}
+
+body.phone-mode .hero-shell {
+  width: 100%;
+  min-height: 560px;
+  margin-left: 0;
+}
+
+body.phone-mode .hero-content {
+  padding: 2rem 1.25rem;
+}
+
+body.phone-mode .services-block,
+body.phone-mode .split-layout,
+body.phone-mode .contact-layout,
+body.phone-mode .about-story,
+body.phone-mode .service-detail-grid,
+body.phone-mode .cta-box {
+  grid-template-columns: 1fr;
+}
+
+body.phone-mode .service-card-grid,
+body.phone-mode .feature-grid,
+body.phone-mode .gallery-preview-grid,
+body.phone-mode .philosophy-grid,
+body.phone-mode .footer-grid,
+body.phone-mode .founders-grid,
+body.phone-mode .occasion-grid,
+body.phone-mode .service-checkboxes,
+body.phone-mode .two-col {
+  grid-template-columns: 1fr;
+}
+
+body.phone-mode .service-card-image {
+  min-height: 280px;
+}
+
+body.phone-mode .button-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+body.phone-mode .button-row .button {
+  width: 100%;
+}
+
+body.phone-mode .certificates-grid {
+  grid-template-columns: 1fr;
+}
+
+body.phone-mode .cta-box {
+  padding: 2rem 1.25rem;
+}
+
+@media (max-width: 360px) {
+  body.phone-mode .container {
+    width: calc(100% - 1.5rem);
+  }
+
+  body.phone-mode .brand-name {
+    font-size: 1.35rem;
+  }
+
+  body.phone-mode .brand-tag {
+    letter-spacing: 0.14rem;
+  }
+}

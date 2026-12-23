@@ -39,6 +39,14 @@ jobs:
       - name: Add client-side route fallback
         run: cp dist/index.html dist/404.html
 
+      - name: Build phone website
+        run: npx vite build --config phone/vite.config.js
+        env:
+          GITHUB_ACTIONS: true
+
+      - name: Add phone client-side route fallback
+        run: cp dist/phone/index.html dist/phone/404.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
