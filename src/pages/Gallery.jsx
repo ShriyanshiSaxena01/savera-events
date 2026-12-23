@@ -52,8 +52,7 @@ export default function Gallery() {
     <main className="page-shell page-section">
       <section className="container gallery-intro">
         <p className="eyebrow">PORTFOLIO</p>
-        <h1>Moments Worth Remembering</h1>
-        <p>A glimpse into celebrations filled with beauty, joy, and unforgettable details.</p>
+        <h1>Our Work</h1>
       </section>
 
       <section className="container gallery-wrap">
@@ -72,17 +71,18 @@ export default function Gallery() {
 
         <div className="gallery-grid">
           {filteredItems.map((item, index) => (
-            <button key={item.id} type="button" className="gallery-item" onClick={() => openItem(item, index)}>
+            <button
+              key={item.id}
+              type="button"
+              className="gallery-item"
+              aria-label={item.type === 'video' ? 'Open portfolio video' : 'View portfolio image'}
+              onClick={() => openItem(item, index)}
+            >
               {item.type === 'video' ? (
                 <video src={item.video} muted playsInline preload="metadata" />
               ) : (
-                <img src={item.image} alt={item.title} loading="lazy" />
+                <img src={item.image} alt="" loading="lazy" />
               )}
-              <div className="gallery-meta">
-                <span>{item.category}</span>
-                <h3>{item.title}</h3>
-                <small>{item.format}</small>
-              </div>
             </button>
           ))}
         </div>
@@ -109,14 +109,9 @@ export default function Gallery() {
             {selectedItem.type === 'video' ? (
               <video controls autoPlay playsInline src={selectedItem.video} />
             ) : (
-              <img src={selectedItem.image} alt={selectedItem.title} />
+              <img src={selectedItem.image} alt="" />
             )}
 
-            <div className="lightbox-caption">
-              <span>{selectedItem.category}</span>
-              <h3>{selectedItem.title}</h3>
-              <small>{selectedItem.format}</small>
-            </div>
           </div>
         </div>
       )}
