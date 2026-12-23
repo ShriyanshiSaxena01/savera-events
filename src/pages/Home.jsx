@@ -2,6 +2,7 @@ import { ArrowRight, CalendarCheck2, Heart, Sparkles, Star, Wand2 } from 'lucide
 import { Link } from 'react-router-dom';
 import { homeServices } from '../data/services';
 import { galleryItems } from '../data/gallery';
+import heroVideo from '../../hero_section_video.mp4';
 
 const featureList = [
   { icon: CalendarCheck2, title: 'Personalised Planning', text: 'Every detail is designed around your story.' },
@@ -15,6 +16,16 @@ export default function Home() {
     <>
       <section className="hero-section">
         <div className="container hero-shell">
+          <video
+            className="hero-video"
+            src={heroVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            tabIndex={-1}
+          />
           <div className="hero-overlay" />
           <div className="hero-content">
             <p className="eyebrow">LUXURY EVENT PLANNING</p>
