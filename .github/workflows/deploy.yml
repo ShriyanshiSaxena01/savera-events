@@ -44,8 +44,13 @@ jobs:
         env:
           GITHUB_ACTIONS: true
 
-      - name: Add phone client-side route fallback
-        run: cp dist/phone/index.html dist/phone/404.html
+      - name: Add phone client-side route fallbacks
+        run: |
+          cp dist/phone/index.html dist/phone/404.html
+          for route in about services gallery contact plan-your-event; do
+            mkdir -p "dist/phone/${route}"
+            cp dist/phone/index.html "dist/phone/${route}/index.html"
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
